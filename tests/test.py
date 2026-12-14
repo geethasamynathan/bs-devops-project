@@ -7,7 +7,7 @@ def client():
     return m.app.test_client()
 def test_checkout(client):
     assert client.put('/api/cart/car',json={'quantity':2}).json['total']==159800
-    assert client.post('/api/checkout').status_code==200
+    assert client.get('/api/checkout').status_code==200
     assert m.products['car']['stock']==18
     assert client.get('/api/cart').json['items']==[]
 @pytest.mark.parametrize('q',[-1,True,1.5,'2'])
