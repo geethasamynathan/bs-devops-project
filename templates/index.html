@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse electronics, manage your cart, and place an order.">
+  <title>SmartCart Electronics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="SmartCart Electronics home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-name">SmartCart<span>Electronics for everyday</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#products">Shop</a>
+      <a href="#shopping-cart">Your cart</a>
+    </nav>
+    <a class="cart-indicator" href="#shopping-cart" aria-label="Go to shopping cart">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H7"></path>
+        <circle cx="10" cy="19" r="1"></circle>
+        <circle cx="18" cy="19" r="1"></circle>
+      </svg>
+      <span id="cart-count" aria-live="polite">0</span>
+      <span class="cart-label">Cart</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">SMART PICKS FOR EVERYDAY TECH</p>
+        <h1 id="hero-heading">Good tech.<br>Good days.</h1>
+        <p class="hero-description">
+          Find the everyday essentials that make work, play, and everything in between a little better.
+        </p>
+        <a class="hero-button" href="#products">Explore the collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art">
+        <span class="hero-orbit" aria-hidden="true"></span>
+        <img src="{{ url_for('static', filename='img/head phones.jpeg') }}" alt="Blue and black over-ear headphones">
+        <span class="hero-caption">A better everyday<br><strong>starts here.</strong></span>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Shopping benefits">
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">✦</span>
+        <span><strong>Everyday essentials</strong><small>Useful tech, thoughtfully picked</small></span>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">✓</span>
+        <span><strong>Clear, upfront prices</strong><small>What you see is what you pay</small></span>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon" aria-hidden="true">♡</span>
+        <span><strong>Easy shopping</strong><small>Your cart, your way</small></span>
+      </div>
+    </section>
+
+    <section id="products" class="catalog" aria-labelledby="catalog-heading">
+      <div id="catalog-message" class="notice" role="status" hidden></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE SMARTCART EDIT</p>
+          <h2 id="catalog-heading">Everyday essentials</h2>
+        </div>
+        <p>Little upgrades. Big difference.</p>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite">
+        <p class="loading-message">Loading products…</p>
+      </div>
+    </section>
+
+    <section id="shopping-cart" class="shopping-cart" aria-labelledby="cart-heading">
+      <div class="cart-panel">
+        <div class="cart-heading">
+          <div>
+            <p class="eyebrow">READY WHEN YOU ARE</p>
+            <h2 id="cart-heading">Your shopping cart</h2>
+          </div>
+          <span id="cart-count-label" class="cart-heading-count">0 items</span>
+        </div>
+        <div id="cart-message" class="notice" role="status" hidden></div>
+        <div id="cart-items" class="cart-items" aria-live="polite">
+          <p class="loading-message">Loading cart…</p>
+        </div>
+        <div class="cart-total">
+          <strong>Total</strong>
+          <strong id="cart-total">—</strong>
+        </div>
+        <button id="checkout-button" class="checkout-button" type="button" disabled>
+          Continue to checkout <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="/">SmartCart</a>
+    <span>Thoughtful tech for everyday life.</span>
+  </footer>
+</body>
+</html>
